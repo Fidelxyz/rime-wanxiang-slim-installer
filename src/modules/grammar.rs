@@ -1,6 +1,6 @@
 use anyhow::{Context, Result};
-use chrono::{DateTime, Utc};
 use crossterm::style::Stylize;
+use jiff::Timestamp;
 use octocrab::models::repos::Asset;
 use std::{
     fs,
@@ -77,7 +77,7 @@ pub async fn get_latest() -> Result<LatestGrammar> {
 }
 
 pub fn check_update(installed: &InstalledGrammar, latest: &LatestGrammar) -> Result<bool> {
-    let modified: DateTime<Utc> = fs::metadata(&installed.path)?.modified()?.into();
+    let modified = Timestamp::try_from(fs::metadata(&installed.path)?.modified()?)?;
     Ok(latest.asset.updated_at > modified)
 }
 

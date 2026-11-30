@@ -140,8 +140,8 @@ async fn check_update(
                             latest
                                 .asset
                                 .updated_at
-                                .with_timezone(&chrono::Local)
-                                .format("%Y-%m-%d %H:%M:%S %Z")
+                                .to_zoned_datetime(jiff::tz::TimeZone::system())
+                                .strftime("%Y-%m-%d %H:%M:%S %Z")
                         )
                         .dark_yellow()
                     } else {

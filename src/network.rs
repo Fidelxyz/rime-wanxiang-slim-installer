@@ -68,7 +68,7 @@ impl Network {
 
         file.flush().await?;
         digest::verify(&hasher.finalize(), asset)?;
-        tempfile.as_file().set_modified(asset.updated_at.into())?;
+        tempfile.as_file().set_modified(asset.updated_at.try_into()?)?;
 
         progress.finish_and_clear();
         Ok(tempfile)
