@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.5.1](https://github.com/Fidelxyz/rime-wanxiang-slim-installer/compare/v1.5.0...v1.5.1) (2026-12-02)
+
+
+### Miscellaneous Chores
+
+* release 1.5.1 ([fdbb447](https://github.com/Fidelxyz/rime-wanxiang-slim-installer/commit/fdbb447d82855c974c403c75a8a635467ee8b09c))
+
 ## [1.5.0](https://github.com/Fidelxyz/rime-wanxiang-slim-installer/compare/v1.4.1...v1.5.0) (2026-11-19)
 
 
